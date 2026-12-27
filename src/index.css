@@ -178,14 +178,17 @@ legend { font: 500 18px var(--serif); color: var(--dim); margin-bottom: 8px; }
 .head.won { background: var(--gold-wash); }
 .corner { border-bottom: 2px solid var(--line); }
 
-.cell, .target { border-top: 1px solid var(--line); min-width: 0; min-height: 0; }
-.cell { position: relative; border-left: 1px solid var(--line); display: grid; place-items: center; }
-.head + .cell, .target + .cell { border-left: 0; }
+/* Each box draws its top and right line; the first column adds the left, the board adds the bottom. */
+.cell, .target { border: solid var(--line); border-width: 1px 1px 0 0; min-width: 0; min-height: 0; }
+.p2 .board > :nth-child(3n + 1):not(.head, .corner),
+.p3 .board > :nth-child(4n + 1):not(.head, .corner),
+.p4 .board > :nth-child(5n + 1):not(.head, .corner) { border-left-width: 1px; }
+.cell { position: relative; display: grid; place-items: center; }
 .cell:active { background: color-mix(in srgb, var(--ink) 12%, transparent); }
 .cell.turn { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .cell.scoring { background: var(--gold-wash); box-shadow: inset 0 -3px 0 var(--gold); }
 .cell.spent .marks { opacity: 0.42; }
-.cell.done { opacity: 0.28; }
+.cell.done .marks { opacity: 0.28; }
 .cell.unavailable { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
 .plus { position: absolute; top: -1px; right: 5px; color: var(--gold); font-size: 17px; font-weight: 700; }
 
@@ -208,11 +211,8 @@ legend { font: 500 18px var(--serif); color: var(--dim); margin-bottom: 8px; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
   overflow: hidden;
 }
-.p3 .target { border-left: 0; }
 .target span { position: relative; font: 700 27px/1 var(--serif); font-variant-numeric: lining-nums; }
 .target span.bull { font-size: 15px; letter-spacing: 0.04em; }
 .target small { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--danger); margin-top: 3px; white-space: nowrap; }
